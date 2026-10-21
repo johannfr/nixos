@@ -39,7 +39,12 @@ in {
 
   hardware.i2c.enable = true;
 
-  networking.networkmanager.enable = true;
+  networking.networkmanager = {
+    enable = true;
+    plugins = with pkgs; [
+      networkmanager-openconnect
+    ];
+  };
 
   services.udev.extraRules = ''
     # Ultimate Hacking Keyboard rules
@@ -297,6 +302,14 @@ in {
     gnomeExtensions.appindicator
     gnomeExtensions.dash-to-panel
     gnomeExtensions.dash-to-dock
+    networkmanager
+    networkmanager-l2tp
+    networkmanager-vpnc
+    networkmanager-openconnect
+    openconnect
+    gp-saml-gui
+    gpauth
+    gpclient
     libreoffice
   ];
 
