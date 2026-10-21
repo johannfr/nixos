@@ -90,6 +90,7 @@ in {
     isNormalUser = true;
     description = "Jóhann Friðriksson";
     extraGroups = ["networkmanager" "wheel" "i2c"];
+    homeMode = "750";
     packages = with pkgs; [
       ardour
       firefox

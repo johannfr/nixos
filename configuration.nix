@@ -297,6 +297,7 @@ in {
     gnomeExtensions.appindicator
     gnomeExtensions.dash-to-panel
     gnomeExtensions.dash-to-dock
+    libreoffice
   ];
 
   services.fprintd.enable = true;
