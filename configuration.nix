@@ -304,7 +304,6 @@ in {
     gnomeExtensions.dash-to-dock
     networkmanager
     networkmanager-l2tp
-    networkmanager-vpnc
     networkmanager-openconnect
     openconnect
     gp-saml-gui

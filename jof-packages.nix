@@ -22,10 +22,10 @@ with pkgs; [
   caprine
   nerd-fonts.fira-code
   #jofinstall
-    claude-code
-    obsidian
-    vimv
-    devenv
+  claude-code
+  obsidian
+  vimv
+  devenv
   opencode
   evince
   starship
@@ -57,7 +57,6 @@ with pkgs; [
   autorandr
   pulseaudio
   asciinema
-  tmate
   python312Packages.uv
   tig
   xclip
