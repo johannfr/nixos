@@ -57,6 +57,8 @@ in {
     SUBSYSTEM=="input", ATTRS{idVendor}=="37a8", ATTRS{idProduct}=="*", GROUP="input", MODE="0660"
     SUBSYSTEMS=="usb", ATTRS{idVendor}=="37a8", ATTRS{idProduct}=="*", TAG+="uaccess"
     KERNEL=="hidraw*", ATTRS{idVendor}=="37a8", ATTRS{idProduct}=="*", TAG+="uaccess", GROUP="input", MODE="0660"
+
+    ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="8087", ATTR{idProduct}=="0036", ATTR{power/control}="on", ATTR{power/autosuspend}="-1"
   '';
   # Set your time zone.
   time.timeZone = "Atlantic/Reykjavik";
@@ -107,8 +109,15 @@ in {
   };
 
   # Enable sound
-  hardware.bluetooth.enable = true;
-  hardware.bluetooth.powerOnBoot = true;
+  hardware.bluetooth = {
+    enable = true;
+    powerOnBoot = true;
+    settings = {
+      General = {
+        FastConnectable = true;
+      };
+    };
+  };
   services.blueman.enable = true;
 
   services.pulseaudio.enable = false;
@@ -119,6 +128,16 @@ in {
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
+
+    wireplumber.extraConfig = {
+      "10-bluetooth-enhancements" = {
+        "monitor.bluez.properties" = {
+          "bluez5.enable-sbc-xq" = true;
+          "bluez5.enable-aac" = true;
+          "bluez5.codecs" = ["sbc_xq" "aac" "sbc"];
+        };
+      };
+    };
   };
 
   nix.settings.trusted-users = ["root" "@wheel"];
