@@ -22,8 +22,6 @@ in {
     loader.systemd-boot.enable = true;
     loader.efi.canTouchEfiVariables = true;
     consoleLogLevel = 3;
-    initrd.verbose = false;
-    initrd.systemd.enable = true;
     kernelParams = [
       "quiet"
       "splash"
@@ -300,7 +298,7 @@ in {
     inetutils
     ddcutil
     bat
-    silver-searcher
+    silver-searcher-ng
     file
     unzip
     psmisc
