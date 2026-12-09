@@ -26,7 +26,6 @@ with pkgs; [
   obsidian
   vimv
   devenv
-  opencode
   evince
   starship
   gradia
