@@ -67,4 +67,8 @@ with pkgs; [
   meld
   htop
   kanshi
+  sshfs
+  home-assistant-cli
+  ruff
+  python3Packages.isort
 ]
