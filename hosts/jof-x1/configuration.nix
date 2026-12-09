@@ -12,33 +12,6 @@ in {
     allowedUDPPorts = [51820];
   };
 
-  security.pam.loginLimits = [
-    {
-      domain = "@audio";
-      item = "memlock";
-      type = "-";
-      value = "unlimited";
-    }
-    {
-      domain = "@audio";
-      item = "rtprio";
-      type = "-";
-      value = "99";
-    }
-    {
-      domain = "@audio";
-      item = "nofile";
-      type = "soft";
-      value = "99999";
-    }
-    {
-      domain = "@audio";
-      item = "nofile";
-      type = "hard";
-      value = "99999";
-    }
-  ];
-
   networking.wireguard.interfaces = {
     wg0 = {
       ips = ["172.30.0.11/24"];
@@ -54,7 +27,7 @@ in {
       ];
     };
   };
-  programs._1password-gui.polkitPolicyOwners = ["jof" "arna" "trommur"];
+  programs._1password-gui.polkitPolicyOwners = ["jof" "arna"];
 
   users.users.jof = {
     isNormalUser = true;

@@ -32,6 +32,35 @@ in {
     reaper-reapack-extension
   ];
 
+  # trommur runs Reaper with exclusive ALSA device access, which bypasses
+  # PipeWire/rtkit entirely, so realtime priority has to come from here instead.
+  security.pam.loginLimits = [
+    {
+      domain = "@audio";
+      item = "memlock";
+      type = "-";
+      value = "unlimited";
+    }
+    {
+      domain = "@audio";
+      item = "rtprio";
+      type = "-";
+      value = "99";
+    }
+    {
+      domain = "@audio";
+      item = "nofile";
+      type = "soft";
+      value = "99999";
+    }
+    {
+      domain = "@audio";
+      item = "nofile";
+      type = "hard";
+      value = "99999";
+    }
+  ];
+
   system.activationScripts.reaperPlugins = {
     text = ''
       USER_PLUGINS="/home/trommur/.config/REAPER/UserPlugins"
@@ -89,7 +118,7 @@ in {
   users.users.trommur = {
     isNormalUser = true;
     description = "Jóhann Friðriksson";
-    extraGroups = ["networkmanager" "wheel" "i2c"];
+    extraGroups = ["networkmanager" "wheel" "i2c" "audio"];
     homeMode = "750";
     packages = with pkgs; [
       ardour
