@@ -126,6 +126,10 @@ in {
       alsa-scarlett-gui
       mixxx
       musescore
+      wineWow64Packages.stable
+      yabridge
+      yabridgectl
+      winetricks
     ];
     shell = pkgs.zsh;
   };
